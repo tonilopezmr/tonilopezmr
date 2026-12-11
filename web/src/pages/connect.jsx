@@ -260,6 +260,27 @@ export default function Connect() {
           </div>
         </div>
       </Container>
+
+      <div className="sticky bottom-0 z-40 mt-16 sm:mt-24">
+        <Container>
+          <div className="max-w-2xl pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <a
+              href="https://karumi.ai/careers"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 rounded-2xl bg-white/90 px-5 py-4 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur transition hover:ring-zinc-900/10 dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20"
+            >
+              <span className="text-sm font-semibold text-zinc-800 dark:text-zinc-100">
+                Want to join Karumi?
+              </span>
+              <span className="inline-flex flex-none items-center gap-1 text-sm font-medium text-teal-500 dark:text-[#FEDE00]">
+                See careers
+                <ArrowIcon className="h-4 w-4 stroke-current transition group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          </div>
+        </Container>
+      </div>
     </>
   )
 }
