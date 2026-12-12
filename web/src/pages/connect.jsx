@@ -3,7 +3,7 @@ import Head from 'next/head'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
-import { LinkedInIcon, XIcon } from '@/components/SocialIcons'
+import { InstagramIcon, LinkedInIcon, XIcon } from '@/components/SocialIcons'
 
 const STORAGE_KEY = 'connect:v1'
 
@@ -28,7 +28,23 @@ const STEPS = [
     icon: LinkedInIcon,
     iconClassName: 'h-6 w-6',
   },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    handle: '@tonilopezmr',
+    href: 'https://www.instagram.com/tonilopezmr',
+    cta: 'Follow on Instagram',
+    doneLabel: 'Following',
+    icon: InstagramIcon,
+    iconClassName: 'h-6 w-6',
+  },
 ]
+
+const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five']
+
+function formatList(items) {
+  return new Intl.ListFormat('en', { type: 'conjunction' }).format(items)
+}
 
 function readProgress() {
   try {
@@ -70,14 +86,15 @@ function ArrowIcon(props) {
 }
 
 function getCopy(done) {
+  const allNames = formatList(STEPS.map((step) => step.name))
+  const completed = STEPS.filter((step) => done[step.id])
   const pending = STEPS.filter((step) => !done[step.id])
 
-  if (pending.length === STEPS.length) {
+  if (completed.length === 0) {
     return {
       eyebrow: `${STEPS.length} quick follows`,
       title: 'Let’s connect.',
-      intro:
-        'I share what I’m building, lessons from startups and AI engineering. Follow me on X and LinkedIn so we stay in touch.',
+      intro: `I share what I’m building, lessons from startups and AI engineering. Follow me on ${allNames} so we stay in touch.`,
     }
   }
 
@@ -85,17 +102,17 @@ function getCopy(done) {
     return {
       eyebrow: 'All done',
       title: 'We’re connected.',
-      intro:
-        'Thanks for following me on X and LinkedIn. See you in the feed, and feel free to say hi in my DMs.',
+      intro: `Thanks for following me on ${allNames}. See you in the feed, and feel free to say hi in my DMs.`,
     }
   }
 
-  const completed = STEPS.find((step) => done[step.id])
-  const next = pending[0]
+  const remaining = NUMBER_WORDS[pending.length] ?? pending.length
   return {
-    eyebrow: `${STEPS.length - pending.length} of ${STEPS.length} done`,
-    title: 'One more step.',
-    intro: `Thanks for following me on ${completed.name}! Let’s connect on ${next.name} too.`,
+    eyebrow: `${completed.length} of ${STEPS.length} done`,
+    title: `${remaining} more step${pending.length === 1 ? '' : 's'}.`,
+    intro: `Thanks for following me on ${formatList(
+      completed.map((step) => step.name),
+    )}! Let’s connect on ${pending[0].name} too.`,
   }
 }
 
